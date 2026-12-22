@@ -65,7 +65,7 @@ with col_chart:
     for bar in bars:
         h = bar.get_height()
         ax.text(bar.get_x() + bar.get_width() / 2, h + 0.15, f"{h:.2f}", ha="center", fontsize=8)
-    plt.xticks(rotation=0, ha="centre", fontsize=8)
+    plt.xticks(rotation=20, ha="centre", fontsize=8)
     fig.tight_layout()
     st.pyplot(fig, use_container_width=True)
     plt.close(fig)
