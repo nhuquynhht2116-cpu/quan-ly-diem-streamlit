@@ -53,22 +53,19 @@ col4.metric("Tổng kết", row["TỔNG KẾT"])
 col5.metric("Xếp loại", row["XẾP LOẠI"])
 
 st.subheader("Biểu đồ điểm tổng kết")
-_, col_chart, _ = st.columns([1, 4, 1])  # thu hẹp khung ngang và căn giữa
-with col_chart:
-    fig, ax = plt.subplots(figsize=(6.5, 2.8))
-    bars = ax.bar(df["HỌ TÊN"], df["TỔNG KẾT"], color="#5b9cf6")
-    ax.set_title("Biểu đồ điểm tổng kết của 10 sinh viên", fontsize=11)
-    ax.set_xlabel("Họ tên", fontsize=9)
-    ax.set_ylabel("Điểm tổng kết", fontsize=9)
-    ax.set_ylim(0, 11.2)  # chừa chỗ cho số trên đỉnh cột Tiên & Dung
-    ax.grid(axis="y", linestyle="--", alpha=0.4)
-    for bar in bars:
-        h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 0.15, f"{h:.2f}", ha="center", fontsize=8)
-    plt.xticks(rotation=x, ha="centre", fontsize=8)
-    fig.tight_layout()
-    st.pyplot(fig, use_container_width=True)
-    plt.close(fig)
+fig, ax = plt.subplots(figsize=(6.5, 3.2))
+bars = ax.bar(df["HỌ TÊN"], df["TỔNG KẾT"], color="#5b9cf6")
+ax.set_title("Biểu đồ điểm tổng kết của 10 sinh viên")
+ax.set_xlabel("Họ tên")
+ax.set_ylabel("Điểm tổng kết")
+ax.set_ylim(0, 11.2)
+ax.grid(axis="y", linestyle="--", alpha=0.4)
+for bar in bars:
+    h = bar.get_height()
+    ax.text(bar.get_x() + bar.get_width() / 2, h + 0.15, f"{h:.2f}", ha="center", fontsize=9)
+fig.tight_layout()
+st.pyplot(fig, use_container_width=False)
+plt.close(fig)
 
 st.markdown("---")
 st.caption("Người tạo ứng dụng: Huỳnh Thị Như Quỳnh — MSSV: 051308012829")
