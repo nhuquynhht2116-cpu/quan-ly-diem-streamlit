@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-st.set_page_config(page_title="Quản lý điểm sinh viên", layout="centered")
+st.set_page_config(page_title="Quản lý điểm sinh viên", layout="wide")
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 
 data = {
